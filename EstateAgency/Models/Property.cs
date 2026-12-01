@@ -1,5 +1,5 @@
 ﻿using EstateAgency.States;
-using RealEstateAgency.Enums;
+using EstateAgency.Enums;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EstateAgency.Models

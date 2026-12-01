@@ -1,0 +1,45 @@
+﻿<Window x:Class="EstateAgency.AddDealWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новая сделка" Height="420" Width="460"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="140"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Объект:" VerticalAlignment="Center" Margin="0,6"/>
+        <ComboBox x:Name="PropertyCombo" Grid.Row="0" Grid.Column="1" Height="30" Margin="0,6"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Клиент:" VerticalAlignment="Center" Margin="0,6"/>
+        <ComboBox x:Name="ClientCombo" Grid.Row="1" Grid.Column="1" Height="30" Margin="0,6"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Тип сделки:" VerticalAlignment="Center" Margin="0,6"/>
+        <ComboBox x:Name="DealTypeCombo" Grid.Row="2" Grid.Column="1" Height="30" Margin="0,6"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Дата сделки:" VerticalAlignment="Center" Margin="0,6"/>
+        <DatePicker x:Name="DealDatePicker" Grid.Row="3" Grid.Column="1" Height="30" Margin="0,6"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Сумма, ₽:" VerticalAlignment="Center" Margin="0,6"/>
+        <TextBox x:Name="AmountBox" Grid.Row="4" Grid.Column="1" Height="30" Margin="0,6"
+                 VerticalContentAlignment="Center"/>
+
+        <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="SaveButton" Content="Сохранить" Width="120" Height="36"
+                    Margin="0,0,10,0" IsDefault="True" Click="OnSaveClick"/>
+            <Button Content="Отмена" Width="100" Height="36"
+                    IsCancel="True" Click="OnCancelClick"/>
+        </StackPanel>
+    </Grid>
+</Window>

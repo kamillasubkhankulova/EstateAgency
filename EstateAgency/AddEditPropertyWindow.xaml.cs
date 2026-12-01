@@ -1,7 +1,7 @@
 ﻿using EstateAgency.Models;
 using EstateAgency.Services;
 using EstateAgency.States;
-using RealEstateAgency.Enums;
+using EstateAgency.Enums;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;

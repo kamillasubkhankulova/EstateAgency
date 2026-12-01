@@ -12,23 +12,27 @@ namespace EstateAgency
     {
         public static IServiceProvider Services { get; private set; } = null!;
 
-
         public static string ConnectionString { get; } =
             "Server=(localdb)\\MSSQLLocalDB;Database=EstateAgencyDB;Trusted_Connection=True;";
 
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
             Services = ConfigureServices();
+            using (IServiceScope scope = Services.CreateScope())
+            {
+                var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                DbSeeder.Seed(context);
+            }
 
             DispatcherUnhandledException += OnDispatcherUnhandledException;
             AppDomain.CurrentDomain.UnhandledException += OnDomainUnhandledException;
             TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
 
             ShowLogin();
-
         }
 
         private static IServiceProvider ConfigureServices()
@@ -42,7 +46,11 @@ namespace EstateAgency
             services.AddScoped<PropertyService>();
             services.AddScoped<ClientService>();
             services.AddScoped<DealService>();
+
             services.AddTransient<PropertiesView>();
+            services.AddTransient<ClientsView>();
+            services.AddTransient<DealsView>();
+            services.AddTransient<ReportsView>();
 
             services.AddTransient<LoginWindow>();
 
@@ -82,7 +90,7 @@ namespace EstateAgency
                 scope.Dispose();
 
                 if (!mainWindow.LogoutRequested)
-                    Shutdown(); 
+                    Shutdown();
             };
 
             MainWindow = mainWindow;

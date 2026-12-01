@@ -1,4 +1,4 @@
-﻿namespace RealEstateAgency.Enums
+﻿namespace EstateAgency.Enums
 {
     /// <summary>
     /// Тип объекта недвижимости.

@@ -1,4 +1,5 @@
-﻿using RealEstateAgency.Enums;
+﻿using EstateAgency.Enums;
+using System.ComponentModel.DataAnnotations.Schema;
 namespace EstateAgency.Models
 {
     public class Deal
@@ -22,6 +23,16 @@ namespace EstateAgency.Models
 
         public int RealtorId { get; set; }
         public Realtor Realtor { get; set; } = null!;
+
+        [NotMapped]
+        public string StatusTitle => Status switch
+        {
+            DealStatus.New => "Новая",
+            DealStatus.InProgress => "В работе",
+            DealStatus.Completed => "Завершена",
+            DealStatus.Cancelled => "Отменена",
+            _ => Status.ToString()
+        };
 
         public bool Complete()
         {

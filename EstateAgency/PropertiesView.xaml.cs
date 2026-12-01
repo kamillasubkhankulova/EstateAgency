@@ -1,6 +1,7 @@
-﻿using EstateAgency.Models;
+﻿
+using EstateAgency.Models;
 using EstateAgency.Services;
-using RealEstateAgency.Enums;
+using EstateAgency.Enums;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -10,15 +11,27 @@ namespace EstateAgency
     {
         private readonly PropertyService _propertyService;
 
-        /// <summary>
-        /// Полный список из БД фильтрую
-        /// </summary>
         private List<Property> _allProperties = new();
 
         public PropertiesView(PropertyService propertyService)
         {
             InitializeComponent();
             _propertyService = propertyService;
+
+            ApplyRolePermissions();
+        }
+
+        /// <summary>
+        /// Клиент не редактирует, риелтор не удаляет, админ может всё
+        /// </summary>
+        private void ApplyRolePermissions()
+        {
+            bool canEdit = CurrentUserService.CanManageProperties;
+            bool canDelete = CurrentUserService.CanDeleteRecords;
+
+            AddButton.Visibility = canEdit ? Visibility.Visible : Visibility.Collapsed;
+            EditButton.Visibility = canEdit ? Visibility.Visible : Visibility.Collapsed;
+            DeleteButton.Visibility = canDelete ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
@@ -79,9 +92,6 @@ namespace EstateAgency
             _ => null
         };
 
-        /// <summary>
-        /// Добавление объекта
-        /// </summary>
         private async void OnAddClick(object sender, RoutedEventArgs e)
         {
             try
@@ -100,9 +110,6 @@ namespace EstateAgency
             }
         }
 
-        /// <summary>
-        /// Редактирование выбранного объекта
-        /// </summary>
         private async void OnEditClick(object sender, RoutedEventArgs e)
         {
             try
@@ -128,9 +135,6 @@ namespace EstateAgency
             }
         }
 
-        /// <summary>
-        /// Удаление выбранного объекта
-        /// </summary>
         private async void OnDeleteClick(object sender, RoutedEventArgs e)
         {
             try

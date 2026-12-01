@@ -124,6 +124,64 @@ namespace EstateAgency.Services
 
             return (true, null, user);
         }
+        /// <summary>
+        /// Самостоятельная регистрация клиента. Создаёт пользователя с ролью «Клиент».
+        /// </summary>
+        public async Task<(bool Success, string? Error, Client? Client)> RegisterClientAsync(
+            string fullName,
+            string phone,
+            string login,
+            string password,
+            int requestTypeId)
+        {
+            if (string.IsNullOrWhiteSpace(fullName))
+                return (false, "Укажите ФИО.", null);
+
+            if (string.IsNullOrWhiteSpace(phone))
+                return (false, "Укажите телефон.", null);
+
+            if (string.IsNullOrWhiteSpace(login) || login.Trim().Length < 3)
+                return (false, "Логин должен быть не короче 3 символов.", null);
+
+            if (string.IsNullOrWhiteSpace(password) || password.Length < 6)
+                return (false, "Пароль должен быть не короче 6 символов.", null);
+
+            string normalizedLogin = login.Trim();
+
+            if (await _context.Employees.AnyAsync(e => e.Login.ToLower() == normalizedLogin.ToLower()))
+                return (false, "Этот логин уже занят. Придумайте другой.", null);
+
+            Role? clientRole = await _context.Roles.FirstOrDefaultAsync(r => r.Name == RoleNames.Client);
+            if (clientRole is null)
+                return (false, "Роль «Клиент» не найдена в справочнике Roles.", null);
+
+            RequestType? requestType = await _context.RequestTypes.FirstOrDefaultAsync(t => t.Id == requestTypeId);
+            if (requestType is null)
+                return (false, "Тип запроса не найден.", null);
+
+            var client = new Client
+            {
+                FullName = fullName.Trim(),
+                Phone = phone.Trim(),
+                Login = normalizedLogin,
+                PasswordHash = PasswordHasher.Hash(password),
+                Role = clientRole,
+                RequestType = requestType,
+                RegistrationDate = DateTime.Now
+            };
+
+            try
+            {
+                _context.Clients.Add(client);
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException)
+            {
+                return (false, "Не удалось сохранить пользователя. Проверьте данные.", null);
+            }
+
+            return (true, null, client);
+        }
 
         public void Logout() => CurrentUserService.SignOut();
 

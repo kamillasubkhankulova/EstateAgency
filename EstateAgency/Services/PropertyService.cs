@@ -2,7 +2,7 @@
 using EstateAgency.Models;
 using EstateAgency.States;
 using Microsoft.EntityFrameworkCore;
-using RealEstateAgency.Enums;
+using EstateAgency.Enums;
 
 namespace EstateAgency.Services
 {

@@ -1,16 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
 using EstateAgency.Models;
 using EstateAgency.Services;
 
@@ -73,6 +61,31 @@ namespace EstateAgency
             finally
             {
                 LoginButtonState(true);
+            }
+        }
+
+        /// <summary>
+        /// Открывает окно самостоятельной регистрации клиента
+        /// </summary>
+        private void OnRegisterClick(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var window = new RegisterWindow(_authService)
+                {
+                    Owner = this
+                };
+
+                if (window.ShowDialog() == true)
+                {
+                    LoginTextBox.Text = window.RegisteredLogin ?? string.Empty;
+                    PasswordInput.Clear();
+                    PasswordInput.Focus();
+                }
+            }
+            catch (Exception exception)
+            {
+                ExceptionHandler.Handle(exception, "Открытие регистрации");
             }
         }
 

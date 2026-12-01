@@ -25,6 +25,13 @@ namespace EstateAgency.Services
                 .OrderBy(c => c.FullName)
                 .ToListAsync();
         }
+        public async Task<List<RequestType>> GetRequestTypesAsync()
+        {
+            return await _context.RequestTypes
+                .AsNoTracking()
+                .OrderBy(t => t.Id)
+                .ToListAsync();
+        }
 
         public async Task AddClientAsync(Client client)
         {

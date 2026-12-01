@@ -1,0 +1,49 @@
+﻿<UserControl x:Class="EstateAgency.DealsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="OnLoaded">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#F5F7F9" Padding="12" CornerRadius="6">
+            <WrapPanel Orientation="Horizontal">
+                <TextBlock Text="С:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <DatePicker x:Name="FromDatePicker" Width="150" Height="30" Margin="0,0,16,0"/>
+
+                <TextBlock Text="По:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <DatePicker x:Name="ToDatePicker" Width="150" Height="30" Margin="0,0,16,0"/>
+
+                <Button Content="Найти" Width="100" Height="30" Margin="0,0,8,0" Click="OnSearchClick"/>
+                <Button Content="Сбросить" Width="100" Height="30" Click="OnResetClick"/>
+            </WrapPanel>
+        </Border>
+
+        <Border Grid.Row="1" Margin="0,12,0,0" BorderBrush="#DDE3E8" BorderThickness="1">
+            <DataGrid x:Name="DealsGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      SelectionMode="Single"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      RowHeight="28">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Дата" Binding="{Binding DealDate, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
+                    <DataGridTextColumn Header="Объект" Binding="{Binding Property.Address}" Width="*"/>
+                    <DataGridTextColumn Header="Клиент" Binding="{Binding Client.FullName}" Width="180"/>
+                    <DataGridTextColumn Header="Сумма" Binding="{Binding Amount, StringFormat={}{0:N0} ₽}" Width="130"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding StatusTitle}" Width="120"/>
+                    <DataGridTextColumn Header="Риелтор" Binding="{Binding Realtor.FullName}" Width="180"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0">
+            <Button x:Name="CreateDealButton" Content="Оформить сделку" Width="160" Height="34" Click="OnCreateDealClick"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

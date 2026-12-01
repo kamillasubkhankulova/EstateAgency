@@ -1,7 +1,7 @@
 ﻿using EstateAgency.Data;
 using EstateAgency.Models;
 using Microsoft.EntityFrameworkCore;
-using RealEstateAgency.Enums;
+using EstateAgency.Enums;
 
 namespace EstateAgency.Services
 {
@@ -40,6 +40,13 @@ namespace EstateAgency.Services
 
             return await query
                 .OrderByDescending(d => d.DealDate)
+                .ToListAsync();
+        }
+        public async Task<List<DealType>> GetDealTypesAsync()
+        {
+            return await _context.DealTypes
+                .AsNoTracking()
+                .OrderBy(t => t.Id)
                 .ToListAsync();
         }
 

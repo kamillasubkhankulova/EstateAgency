@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Вход — Риелторское агентство"
-        Height="470" Width="430"
+        Height="510" Width="430"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize">
     <Grid Background="#F2F5F8">
@@ -31,7 +31,10 @@
                         Background="#1565C0" Foreground="White"
                         FontSize="14" FontWeight="SemiBold"/>
 
-                <Button Content="Выход" Height="36" Margin="0,10,0,0"
+                <Button Content="Регистрация" Height="36" Margin="0,10,0,0"
+                        Click="OnRegisterClick" FontSize="13"/>
+
+                <Button Content="Выход" Height="36" Margin="0,8,0,0"
                         Click="OnExitClick" IsCancel="True" FontSize="13"/>
             </StackPanel>
         </Border>

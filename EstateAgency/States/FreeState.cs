@@ -1,4 +1,4 @@
-﻿using RealEstateAgency.Enums;
+﻿using EstateAgency.Enums;
 
 namespace EstateAgency.States
 {

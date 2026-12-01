@@ -10,7 +10,6 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Верхняя панель -->
         <Border Grid.Row="0" Background="#1565C0" Padding="18,10">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -30,13 +29,11 @@
                                    FontSize="12" HorizontalAlignment="Right"/>
                     </StackPanel>
 
-                    <Button Content="Выйти из аккаунта" Padding="12,6"
-                            Click="OnLogoutClick"/>
+                    <Button Content="Выйти из аккаунта" Padding="12,6" Click="OnLogoutClick"/>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- Рабочая область -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="220"/>
@@ -48,19 +45,19 @@
                     <TextBlock Text="Разделы" FontSize="13" FontWeight="SemiBold"
                                Foreground="#607D8B" Margin="0,0,0,12"/>
 
-                    <Button Content="Объекты" Height="38" Margin="0,0,0,8"
-                            HorizontalContentAlignment="Left" Padding="12,0"
+                    <Button x:Name="PropertiesButton" Content="Объекты" Height="38"
+                            Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
                             Click="OnPropertiesClick"/>
 
-                    <Button Content="Клиенты" Height="38" Margin="0,0,0,8"
-                            HorizontalContentAlignment="Left" Padding="12,0"
+                    <Button x:Name="ClientsButton" Content="Клиенты" Height="38"
+                            Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
                             Click="OnClientsClick"/>
 
-                    <Button Content="Сделки" Height="38" Margin="0,0,0,8"
-                            HorizontalContentAlignment="Left" Padding="12,0"
+                    <Button x:Name="DealsButton" Content="Сделки" Height="38"
+                            Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
                             Click="OnDealsClick"/>
 
-                    <Button Content="Отчёты" Height="38"
+                    <Button x:Name="ReportsButton" Content="Отчёты" Height="38"
                             HorizontalContentAlignment="Left" Padding="12,0"
                             Click="OnReportsClick"/>
                 </StackPanel>
